@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete JavaScript Tutorial - From Basic to Advanced</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #1e40af;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      margin-bottom: 30px;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .sidebar {
+      width: 250px;
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      height: calc(100vh - 200px);
+      overflow-y: auto;
+    }
+
+    .sidebar h2 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 5px;
+    }
+
+    .lesson-list {
+      list-style: none;
+    }
+
+    .lesson-list li {
+      margin-bottom: 10px;
+    }
+
+    .lesson-link {
+      display: block;
+      padding: 8px 12px;
+      color: var(--dark);
+      text-decoration: none;
+      border-radius: 5px;
+      transition: all 0.3s;
+    }
+
+    .lesson-link:hover {
+      background-color: rgba(37, 99, 235, 0.1);
+    }
+
+    .lesson-link.active {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .main-content {
+      margin-left: 270px;
+      background-color: white;
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      min-height: 80vh;
+    }
+
+    .lesson-title {
+      color: var(--primary);
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+    }
+
+    .lesson-content {
+      margin-bottom: 30px;
+    }
+
+    .lesson-content p {
+      margin-bottom: 15px;
+    }
+
+    .code-block {
+      background-color: #f3f4f6;
+      padding: 15px;
+      border-radius: 5px;
+      font-family: 'Courier New', Courier, monospace;
+      margin: 15px 0;
+      overflow-x: auto;
+      border-left: 4px solid var(--primary);
+    }
+
+    .editor {
+      background-color: #1e293b;
+      border-radius: 8px;
+      margin: 20px 0;
+      overflow: hidden;
+    }
+
+    .editor-header {
+      background-color: #334155;
+      padding: 10px 15px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .editor-body {
+      padding: 15px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 200px;
+      background-color: #1e293b;
+      color: #f8fafc;
+      border: none;
+      padding: 10px;
+      font-family: 'Courier New', Courier, monospace;
+      resize: vertical;
+      border-radius: 4px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--secondary);
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background-color: #dc2626;
+    }
+
+    .output {
+      background-color: #f3f4f6;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 10px;
+      min-height: 50px;
+      border-left: 4px solid var(--success);
+    }
+
+    .exercise {
+      background-color: rgba(16, 185, 129, 0.1);
+      padding: 20px;
+      border-radius: 8px;
+      margin: 20px 0;
+      border-left: 4px solid var(--success);
+    }
+
+    .exercise h3 {
+      color: var(--success);
+      margin-bottom: 15px;
+    }
+
+    .hint {
+      display: none;
+      background-color: rgba(255, 255, 0, 0.1);
+      padding: 10px;
+      margin-top: 10px;
+      border-left: 4px solid #fcd34d;
+      border-radius: 4px;
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 0.8rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f3f4f6;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .example {
+      margin: 20px 0;
+      padding: 15px;
+      background-color: #f3f4f6;
+      border-radius: 5px;
+    }
+
+    .example-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding: 20px;
+      background-color: var(--dark);
+      color: white;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .conclusion {
+      background-color: rgba(37, 99, 235, 0.1);
+      padding: 20px;
+      border-radius: 8px;
+      margin: 30px 0;
+      border-left: 4px solid var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        position: static;
+        height: auto;
+        margin-bottom: 20px;
+      }
+      
+      .main-content {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Learn JavaScript </h1>
+      <p class="tagline">COMING SOON </p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="sidebar">
+      <h2>Lesson List</h2>
+      <ul class="lesson-list">
+        <li><button onclick="loadLesson('intro')" class="lesson-link active">1. Introduction</button></li>
+        <li><button onclick="loadLesson('variables')" class="lesson-link">2. Variables & Data Types</button></li>
+        <li><button onclick="loadLesson('operators')" class="lesson-link">3. Operators</button></li>
+        <li><button onclick="loadLesson('functions')" class="lesson-link">4. Functions</button></li>
+        <li><button onclick="loadLesson('conditionals')" class="lesson-link">5. Conditionals</button></li>
+        <li><button onclick="loadLesson('loops')" class="lesson-link">6. Loops</button></li>
+        <li><button onclick="loadLesson('arrays')" class="lesson-link">7. Arrays</button></li>
+        <li><button onclick="loadLesson('objects')" class="lesson-link">8. Objects</button></li>
+        <li><button onclick="loadLesson('dom')" class="lesson-link">9. DOM Manipulation</button></li>
+        <li><button onclick="loadLesson('events')" class="lesson-link">10. Event Handling</button></li>
+        <li><button onclick="loadLesson('async')" class="lesson-link">11. Asynchronous JS</button></li>
+        <li><button onclick="loadLesson('oop')" class="lesson-link">12. Object Oriented Programming</button></li>
+      </ul>
+    </div>
+
+    <div class="main-content">
+      <!-- Introduction -->
+      <section id="intro">
+        <h2 class="lesson-title">1. Introduction to JavaScript</h2>
+        <div class="lesson-content">
+          <p>JavaScript is a powerful programming language that makes web pages interactive. It runs in web browsers and allows you to create dynamic content, handle user interactions, and much more.</p>
+          
+          <h3>Main Uses of JavaScript:</h3>
+          <ul>
+            <li>Making web pages interactive</li>
+            <li>Form validation</li>
+            <li>Updating content dynamically</li>
+            <li>Creating animations and visual effects</li>
+            <li>Communicating with servers (AJAX)</li>
+            <li>Building web applications</li>
+          </ul>
+
+          <p>Let's run our first JavaScript code:</p>
+
+          <div class="editor">
+            <div class="editor-header">
+              <span>Editor</span>
+              <button class="btn btn-primary btn-sm" onclick="runCode('editor1')">Run Code</button>
+            </div>
+            <div class="editor-body">
+              <textarea id="editor1">// This is our first JavaScript code
+console.log("Hello World!");
+
+// Create a variable
+let message = "Welcome to learning JavaScript";
+
+// Print the variable value
+console.log(message);</textarea>
+              <div class="output" id="output1"></div>
+            </div>
+          </div>
+
+          <div class="example">
+            <div class="example-title">Example:</div>
+            <div class="code-block">
+              &lt;script&gt;
+                // Write JavaScript code here
+                document.write("Hello JavaScript!");
+              &lt;/script&gt;
+            </div>
+          </div>
+
+          <div class="exercise">
+            <h3>Exercise 1.1</h3>
+            <p>Add another message in the editor above that prints your name.</p>
+            <button onclick="showHint(1)" class="btn btn-sm">Show Hint</button>
+            <div class="hint" id="hint1">
+              Example: console.log("My name is Rajesh");
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Variables and Data Types -->
+      <section id="variables">
+        <h2 class="lesson-title">2. Variables and Data Types</h2>
+        <div class="lesson-content">
+          <p>Variables are containers for storing data. In JavaScript, we can create variables in three ways:</p>
+          
+          <table>
+            <tr>
+              <th>Keyword</th>
+              <th>Description</th>
+              <th>Example</th>
+            </tr>
+            <tr>
+              <td>var</td>
+              <td>Used in older versions, global scope</td>
+              <td>var x = 5;</td>
+            </tr>
+            <tr>
+              <td>let</td>
+              <td>Block-scoped variable, value can be changed</td>
+              <td>let name = "Rajesh";</td>
+            </tr>
+            <tr>
+              <td>const</td>
+              <td>Block-scoped variable, value cannot be changed</td>
+              <td>const PI = 3.14;</td>
+            </tr>
+          </table>
+
+          <h3>Data Types:</h3>
+          <ul>
+            <li><strong>Number:</strong> Numbers (5, 3.14, -10)</li>
+            <li><strong>String:</strong> Text ("Hello", 'Hi')</li>
+            <li><strong>Boolean:</strong> true/false</li>
+            <li><strong>Object:</strong> Key-value pairs ({name: "Rajesh", age: 25})</li>
+            <li><strong>Array:</strong> List of values ([1, 2, 3])</li>
+            <li><strong>Null:</strong> Empty value</li>
+            <li><strong>Undefined:</strong> Not defined</li>
+          </ul>
+
+          <div class="editor">
+            <div class="editor-header">
+              <span>Editor</span>
+              <button class="btn btn-primary btn-sm" onclick="runCode('editor2')">Run Code</button>
+            </div>
+            <div class="editor-body">
+              <textarea id="editor2">// Different types of variables
+let age = 25; // Number
+const name = "Sumit"; // String
+var isStudent = true; // Boolean
+
+// Output
+console.log("Name: " + name);
+console.log("Age: " + age);
+console.log("Is student? " + isStudent);
+
+// Type check
+console.log("Data type of age: " + typeof age);</textarea>
+              <div class="output" id="output2"></div>
+            </div>
+          </div>
+
+          <div class="exercise">
+            <h3>Exercise 2.1</h3>
+            <p>Create a variable to store your favorite movie and print it.</p>
+            <button onclick="showHint(2)" class="btn btn-sm">Show Hint</button>
+            <div class="hint" id="hint2">
+              Example: const favoriteMovie = "Sholay"; console.log(favoriteMovie);
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="conclusion">
+        <p>This tutorial will introduce you to the fundamental concepts of JavaScript. Try the code in the editor for each lesson and solve the exercises to strengthen your understanding.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>this present by RAVI TECHINDIA</p>
+  </footer>
+
+  <script>
+    function runCode(editorId) {
+      const outputId = editorId.replace('editor', 'output');
+      const editor = document.getElementById(editorId);
+      const output = document.getElementById(outputId);
+      
+      try {
+        const oldLog = console.log;
+        let logOutput = '';
+
+        console.log = function(message) {
+          logOutput += message + '\n';
+          oldLog.apply(console, arguments);
+        };
+
+        eval(editor.value);
+        
+        output.textContent = logOutput || "No output (please use console.log)";
+      } catch (error) {
+        output.textContent = "Error: " + error.message;
+      }
+    }
+
+    function loadLesson(lessonId) {
+      document.querySelectorAll('.lesson-link').forEach(link => {
+        link.classList.remove('active');
+      });
+      
+      event.target.classList.add('active');
+      
+      const lesson = document.getElementById(lessonId);
+      lesson.scrollIntoView({behavior: 'smooth'});
+    }
+
+    function showHint(num) {
+      const hint = document.getElementById('hint' + num);
+      hint.style.display = hint.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>

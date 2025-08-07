@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete HTML Tutorial - From Basics to Advanced</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --secondary: #1e40af;
+      --dark: #1e293b;
+      --light: #f8fafc;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    header {
+      background-color: var(--primary);
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      margin-bottom: 30px;
+      border-radius: 0 0 10px 10px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    .sidebar {
+      width: 250px;
+      background-color: white;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      position: fixed;
+      height: calc(100vh - 200px);
+      overflow-y: auto;
+    }
+    .sidebar h2 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 5px;
+    }
+    .lesson-list {
+      list-style: none;
+    }
+    .lesson-list li {
+      margin-bottom: 10px;
+    }
+    .lesson-link {
+      display: block;
+      padding: 8px 12px;
+      color: var(--dark);
+      text-decoration: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .lesson-link:hover {
+      background-color: rgba(37,99,235,0.1);
+    }
+    .lesson-link.active {
+      background-color: var(--primary);
+      color: white;
+    }
+    .main-content {
+      margin-left: 270px;
+      background-color: white;
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      min-height: 80vh;
+    }
+    .lesson-title {
+      color: var(--primary);
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+    }
+    .editor {
+      background-color: #1e293b;
+      border-radius: 8px;
+      margin: 20px 0;
+      overflow: hidden;
+    }
+    .editor-header {
+      background-color: #334155;
+      padding: 10px 15px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .editor-body {
+      padding: 15px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      background-color: #1e293b;
+      color: #f8fafc;
+      border: none;
+      padding: 10px;
+      font-family: monospace;
+      resize: vertical;
+      border-radius: 4px;
+    }
+    iframe {
+      width: 100%;
+      height: 150px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: white;
+      margin-top: 10px;
+    }
+    .btn {
+      padding: 6px 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+    }
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding: 20px;
+      background-color: var(--dark);
+      color: white;
+      border-radius: 10px 10px 0 0;
+    }
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        position: static;
+        height: auto;
+        margin-bottom: 20px;
+      }
+      .main-content {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Learn HTML </h1>
+    <p>COMING SOON </p>
+  </div>
+</header>
+
+<div class="container">
+  <div class="sidebar">
+    <h2>Lesson List</h2>
+    <ul class="lesson-list">
+      <li><span class="lesson-link active" onclick="loadLesson('intro')">1. Introduction</span></li>
+      <li><span class="lesson-link" onclick="loadLesson('tags')">2. HTML Tags</span></li>
+      <li><span class="lesson-link" onclick="loadLesson('links')">3. Links & Images</span></li>
+      <li><span class="lesson-link" onclick="loadLesson('tables')">4. Tables</span></li>
+      <li><span class="lesson-link" onclick="loadLesson('forms')">5. Forms</span></li>
+    </ul>
+  </div>
+
+  <div class="main-content">
+    <!-- Introduction -->
+    <section id="intro">
+      <h2 class="lesson-title">1. Introduction to HTML</h2>
+      <p>HTML (HyperText Markup Language) is the standard markup language for creating web pages. It defines the structure of a webpage using elements and tags.</p>
+      <p>Every HTML document starts with a <code>&lt;!DOCTYPE html&gt;</code> declaration followed by the <code>&lt;html&gt;</code> root element.</p>
+      
+      <div class="editor">
+        <div class="editor-header">
+          <span>Live HTML Editor</span>
+          <button class="btn btn-primary" onclick="runHTML('editor1','preview1')">Run Code</button>
+        </div>
+        <div class="editor-body">
+          <textarea id="editor1">
+<!DOCTYPE html>
+<html>
+<head>
+<title>My First Page</title>
+</head>
+<body>
+<h1>Hello HTML!</h1>
+<p>This is my first HTML page.</p>
+</body>
+</html>
+          </textarea>
+          <iframe id="preview1"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- HTML Tags -->
+    <section id="tags" style="display:none;">
+      <h2 class="lesson-title">2. HTML Tags</h2>
+      <p>HTML tags are keywords surrounded by angle brackets <code>&lt; &gt;</code>. Most tags have opening and closing pairs, like <code>&lt;p&gt;...&lt;/p&gt;</code>.</p>
+      <ul>
+        <li><b>Heading:</b> <code>&lt;h1&gt; to &lt;h6&gt;</code></li>
+        <li><b>Paragraph:</b> <code>&lt;p&gt;</code></li>
+        <li><b>Bold text:</b> <code>&lt;b&gt;</code></li>
+        <li><b>Italic text:</b> <code>&lt;i&gt;</code></li>
+      </ul>
+
+      <div class="editor">
+        <div class="editor-header">
+          <span>Live HTML Editor</span>
+          <button class="btn btn-primary" onclick="runHTML('editor2','preview2')">Run Code</button>
+        </div>
+        <div class="editor-body">
+          <textarea id="editor2">
+<h1>Main Heading</h1>
+<p>This is a paragraph.</p>
+<p><b>Bold text</b> and <i>italic text</i>.</p>
+          </textarea>
+          <iframe id="preview2"></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <p>present by RAVI TECHINDIA</p>
+</footer>
+
+<script>
+function loadLesson(id) {
+  document.querySelectorAll('.lesson-link').forEach(l => l.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.main-content section').forEach(sec => sec.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+}
+
+function runHTML(editorId, previewId) {
+  let code = document.getElementById(editorId).value;
+  let iframe = document.getElementById(previewId);
+  iframe.contentDocument.open();
+  iframe.contentDocument.write(code);
+  iframe.contentDocument.close();
+}
+</script>
+
+</body>
+</html>

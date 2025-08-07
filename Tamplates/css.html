@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>learning CSS </title>
+  <style>
+    :root {
+      --primary: #04AA6D; /* W3Schools green */
+      --secondary: #028a57;
+      --dark: #1e293b;
+      --light: #f8fafc;
+    }
+    * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif;}
+    body {background: var(--light); color: var(--dark); line-height: 1.6;}
+    .container {max-width: 1200px; margin: 0 auto; padding: 20px;}
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h1 {font-size: 2.5rem; margin-bottom: 5px;}
+    p {margin-bottom: 10px;}
+    
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: linear-gradient(180deg, #ffffff, #f2f2f2);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 20px;
+      height: fit-content;
+    }
+    .sidebar h2 {
+      color: var(--primary);
+      margin-bottom: 15px;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 5px;
+    }
+    .lesson-list {list-style: none;}
+    .lesson-list li {margin-bottom: 12px;}
+    .lesson-link {
+      display: block;
+      padding: 10px 14px;
+      color: var(--dark);
+      text-decoration: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+    .lesson-link:hover {
+      background: rgba(4,170,109,0.15);
+      transform: translateX(4px);
+    }
+    .lesson-link.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    
+    /* Main Content */
+    .main-content {
+      margin-left: 270px;
+      background: white;
+      border-radius: 8px;
+      padding: 30px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      min-height: 80vh;
+    }
+    .lesson-title {
+      color: var(--primary);
+      margin-bottom: 20px;
+      font-size: 1.8rem;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 10px;
+    }
+    
+    /* Code Editor */
+    .editor {
+      background: #1e293b;
+      border-radius: 8px;
+      margin: 20px 0;
+      overflow: hidden;
+    }
+    .editor-header {
+      background: #334155;
+      padding: 10px 15px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+    }
+    .editor-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      background: #1e293b;
+      color: white;
+      border: none;
+      padding: 10px;
+      font-family: monospace;
+      border-radius: 4px;
+    }
+    iframe {
+      width: 100%;
+      height: 150px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: white;
+    }
+    .btn {
+      padding: 6px 14px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-primary {background: var(--primary); color: white;}
+    .btn-primary:hover {background: var(--secondary);}
+    
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      padding: 20px;
+      background: var(--dark);
+      color: white;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        position: static;
+        margin-bottom: 20px;
+      }
+      .main-content {margin-left: 0;}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>CSS Tutorial</h1>
+    <p>coming soon full learning </p>
+  </div>
+</header>
+
+<div class="container" style="display: flex; gap: 20px;">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Lesson List</h2>
+    <ul class="lesson-list">
+      <li><span class="lesson-link active" onclick="loadLesson('intro', this)">1. Introduction</span></li>
+      <li><span class="lesson-link" onclick="loadLesson('selectors', this)">2. CSS Selectors</span></li>
+      <li><span class="lesson-link" onclick="loadLesson('boxmodel', this)">3. Box Model</span></li>
+      <li><span class="lesson-link" onclick="loadLesson('layout', this)">4. Layout & Positioning</span></li>
+      <li><span class="lesson-link" onclick="loadLesson('colors', this)">5. Colors & Backgrounds</span></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <section id="intro">
+      <h2 class="lesson-title">1. Introduction to CSS</h2>
+      <p>CSS (Cascading Style Sheets) is used to style HTML elements...</p>
+      <div class="editor">
+        <div class="editor-header">
+          <span>Live CSS Editor</span>
+          <button class="btn btn-primary" onclick="runCSS('editor1','preview1')">Run Code</button>
+        </div>
+        <div class="editor-body">
+          <textarea id="editor1">
+p {
+  color: blue;
+  font-size: 18px;
+}
+          </textarea>
+          <iframe id="preview1"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="selectors" style="display:none;">
+      <h2 class="lesson-title">2. CSS Selectors</h2>
+      <p>Selectors define which HTML elements the styles apply to...</p>
+      <div class="editor">
+        <div class="editor-header">
+          <span>Live CSS Editor</span>
+          <button class="btn btn-primary" onclick="runCSS('editor2','preview2')">Run Code</button>
+        </div>
+        <div class="editor-body">
+          <textarea id="editor2">
+h1 {
+  color: red;
+}
+.highlight {
+  background: yellow;
+}
+          </textarea>
+          <iframe id="preview2"></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  <p>this present by RAVI TECHINDIA </p>
+</footer>
+
+<script>
+function loadLesson(id, element) {
+  document.querySelectorAll('.lesson-link').forEach(l => l.classList.remove('active'));
+  element.classList.add('active');
+  document.querySelectorAll('.main-content section').forEach(sec => sec.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+}
+function runCSS(editorId, previewId) {
+  let cssCode = document.getElementById(editorId).value;
+  let iframe = document.getElementById(previewId);
+  iframe.contentDocument.open();
+  iframe.contentDocument.write(`
+    <html><head><style>${cssCode}</style></head>
+    <body>
+      <h1>Hello CSS!</h1>
+      <p>This is a paragraph styled with your CSS.</p>
+      <p class="highlight">This has a special class.</p>
+    </body></html>
+  `);
+  iframe.contentDocument.close();
+}
+</script>
+
+</body>
+</html>
